@@ -26,7 +26,7 @@ dependencies = [
   "pathvalidate>=3.3.1,<4",
   "m3u8>=6.0.0,<7",
   "gamdl>=3.8.5,<3.9",
-  "tidalapi>=0.8.11,<0.9",
+  "tidalapi>=0.9.0,<0.10",
   "python-ffmpeg>=2.0.12,<3",
   # Direct import in waves/providers/apple/engine.py (the cookies-tier fallback shells
   # through it); pinned to gamdl's own floor so the two can never disagree.
@@ -34,9 +34,9 @@ dependencies = [
   # Direct import in waves/providers/apple/gamdl_logs.py, which configures the
   # structlog gamdl logs through; floored at gamdl's own requirement.
   "structlog>=26.1.0",
-  "pycryptodome>=3.24.0,<4",
-  "certifi>=2026.7.22",
-  "urllib3>=2.8.0,<3",
+  "pycryptodome>=4.8.0,<5",
+  "certifi>=2026.11.20",
+  "urllib3>=2.8.1,<3",
 ]
 
 [project.urls]
@@ -59,13 +59,13 @@ gui = ["pyside6==6.11.1"]
 
 [dependency-groups]
 dev = [
-  "pytest>=9.1.1,<10",
+  "pytest>=9.2.0,<10",
   "deptry>=0.25.1,<0.26",
-  "pyyaml==6.0.3",
+  "pyyaml==6.0.5",
   # Same parser as the migrated YAML hook, including duplicate-key rejection.
   "ruamel-yaml==0.19.1",
   # Hooks and CI lint with this one version. Dependabot may bump it.
-  "ruff==0.17.0",
+  "ruff==0.17.8",
   "pyupgrade>=3.22.0,<4",
   # Exact pin: the release build cache is keyed to Nuitka's generated C, and a
   # bump invalidates it (docs/dependency-updates.md). 4.x is AGPL-3.0-only, a
@@ -75,11 +75,11 @@ dev = [
   # Exact pin: ty is pre-1.0 and its diagnostics shift between releases;
   # Dependabot may bump it like any other dev tool, and a bump re-baselines
   # the rule exceptions below.
-  "ty==0.0.86",
+  "ty==1.5.0",
 ]
 
 [build-system]
-requires = ["uv_build>=0.13.0,<0.14"]
+requires = ["uv_build>=0.14.0,<0.15"]
 build-backend = "uv_build"
 
 [tool.uv.build-backend]
